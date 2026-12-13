@@ -1,1 +1,7 @@
 __pycache__/
+
+# Local credentials and merged client config - never commit these
+airport-subscription.txt
+airport-merge.local.yaml
+airport-merge.local.yaml.tmp.*
+scripts/ip_check_cache.json
