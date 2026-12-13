@@ -64,3 +64,8 @@ npx skills add erick-hj010/vpngate-auto-sub
 ## More Agent Skills
 
 - [agent-temp-mail](https://github.com/erick-hj010/agent-temp-mail) — 给 AI 编程智能体用的零配置 Auth 端到端测试收件箱：自己建测试邮箱、等信、提取验证码，跑通 Supabase/Clerk/Resend 公网发信链路的 E2E 测试。`npx skills add erick-hj010/agent-temp-mail`
+
+
+## 日本节点自动订阅
+
+已添加日本单国订阅的 GitHub Actions 自动更新，以及本地机场前置合并脚本。首次配置请看 [JP-QUICKSTART.md](JP-QUICKSTART.md)。机场订阅地址只保存在本地，不需要上传到 GitHub。
