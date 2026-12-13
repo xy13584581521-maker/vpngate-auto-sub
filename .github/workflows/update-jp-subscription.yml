@@ -1,0 +1,43 @@
+name: Refresh Japan subscription
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 00:00 UTC = 08:00 China Standard Time
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-japan-subscription
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate Japan-only subscription
+        run: |
+          python scripts/build_clash.py --country JP --tcp-only --top-n 8 --min-main 3 --out vpngate-jp.yaml
+
+      - name: Commit updated subscription if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- vpngate-jp.yaml; then
+            echo "Japan subscription is unchanged."
+          else
+            git add vpngate-jp.yaml
+            git commit -m "chore: refresh Japan VPN Gate subscription"
+            git push
+          fi
